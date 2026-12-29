@@ -67,7 +67,10 @@ export async function fetchSnapshot(
 
   const farm = decodeFarm(farmInfo.data);
   let stake: StakeState | null = null;
-  if (stakeInfo) {
+  // Anyone can send lamports to the address before the first deposit. The
+  // program still creates the account then, so that is not a stake yet.
+  const unopened = stakeInfo?.owner.equals(SystemProgram.programId) && stakeInfo.data.length === 0;
+  if (stakeInfo && !unopened) {
     if (!stakeInfo.owner.equals(ROUTER_PROGRAM_ID)) {
       throw new Error("The stake account is not owned by the router");
     }

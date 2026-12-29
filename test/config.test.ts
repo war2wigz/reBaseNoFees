@@ -75,6 +75,7 @@ test("settings read overrides and validate them", () => {
   assert.throws(() => loadSettings({ SERVICE_FEE_BPS: "100", SERVICE_FEE_WALLET: "nope" }));
   assert.throws(() => loadSettings({ SLIPPAGE_BPS: "1.5" }), /SLIPPAGE_BPS/);
   assert.throws(() => loadSettings({ SLIPPAGE_BPS: "2001" }), /SLIPPAGE_BPS/);
+  assert.throws(() => loadSettings({ PRIORITY_FEE_MICROLAMPORTS: "5000001" }), /PRIORITY_FEE/);
 });
 
 test("secret keys load from a keypair file or base58 and must be whole", () => {

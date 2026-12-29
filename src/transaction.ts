@@ -11,6 +11,8 @@ import {
 const MAX_COMPUTE_UNITS = 1_400_000;
 const PROBE_COMPUTE_UNITS = 600_000;
 const MAX_TRANSACTION_BYTES = 1232;
+// A mistyped priority fee must not be able to burn a meaningful amount.
+const MAX_PRIORITY_FEE_LAMPORTS = 10_000_000;
 const PLACEHOLDER_BLOCKHASH = "11111111111111111111111111111111";
 
 export class SimulationError extends Error {
@@ -98,6 +100,7 @@ export interface SendOptions {
   priorityMicroLamports: number;
   minContextSlot: number;
   onSignature?: (signature: string) => void;
+  pollIntervalMs?: number;
 }
 
 /**
@@ -112,6 +115,12 @@ export async function signAndSend(
   options: SendOptions,
 ): Promise<string> {
   const computeUnits = Math.min(MAX_COMPUTE_UNITS, Math.ceil(options.unitsConsumed * 1.2) + 5_000);
+  const priorityFee = Math.ceil((computeUnits * options.priorityMicroLamports) / 1_000_000);
+  if (priorityFee > MAX_PRIORITY_FEE_LAMPORTS) {
+    throw new Error(
+      `The priority fee would be ${priorityFee} lamports, above the ${MAX_PRIORITY_FEE_LAMPORTS} lamport safety limit. Nothing was sent`,
+    );
+  }
   const { blockhash, lastValidBlockHeight } = await connection.getLatestBlockhash("confirmed");
   const transaction = build(
     signer.publicKey,
@@ -132,8 +141,9 @@ export async function signAndSend(
   });
   options.onSignature?.(signature);
 
+  const pollIntervalMs = options.pollIntervalMs ?? 2_000;
   for (;;) {
-    await new Promise((resolve) => setTimeout(resolve, 2_000));
+    await new Promise((resolve) => setTimeout(resolve, pollIntervalMs));
     const [statuses, blockHeight] = await Promise.all([
       connection.getSignatureStatuses([signature]),
       connection.getBlockHeight("confirmed"),
@@ -150,7 +160,7 @@ export async function signAndSend(
     }
     if (blockHeight > lastValidBlockHeight) {
       // It may have landed in the last valid block. Look once more, in full history.
-      await new Promise((resolve) => setTimeout(resolve, 4_000));
+      await new Promise((resolve) => setTimeout(resolve, pollIntervalMs * 2));
       const final = await connection.getSignatureStatuses([signature], { searchTransactionHistory: true });
       const landed = final.value[0];
       if (landed?.err) {

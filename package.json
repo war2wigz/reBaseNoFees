@@ -4,6 +4,18 @@
   "description": "Self-hosted client for the reBase SOL farm: deposit at 0% fee, harvest rewards without unstaking, and auto-compound.",
   "license": "MIT",
   "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/war2wigz/reBaseNoFees.git"
+  },
   "engines": {
     "node": ">=22"
   },
@@ -18,7 +30,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "cli": "tsx src/cli.ts",
     "test": "node --import tsx --test --test-reporter=spec test/*.test.ts",
-    "test:mainnet": "node --import tsx --test --test-reporter=spec --test-concurrency=1 test/mainnet/*.test.ts"
+    "test:mainnet": "node --import tsx --test --test-reporter=spec --test-concurrency=1 test/mainnet/*.test.ts",
+    "test:local": "node --import tsx --test --test-reporter=spec --test-concurrency=1 test/local/*.test.ts"
   },
   "dependencies": {
     "@solana/web3.js": "1.98.4"

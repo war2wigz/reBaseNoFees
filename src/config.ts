@@ -30,7 +30,7 @@ export function loadSettings(env: Env): Settings {
   return {
     slippageBps: integer(env, "SLIPPAGE_BPS", 100, 0, 2_000),
     maxSwapCostBps: integer(env, "MAX_SWAP_COST_BPS", 500, 0, 5_000),
-    priorityMicroLamports: integer(env, "PRIORITY_FEE_MICROLAMPORTS", 10_000, 0, 50_000_000),
+    priorityMicroLamports: integer(env, "PRIORITY_FEE_MICROLAMPORTS", 10_000, 0, 5_000_000),
     reserveLamports: parseSol(env.RESERVE_SOL?.trim() || "0.01"),
     serviceFee: feeBps > 0 && feeWallet ? { bps: feeBps, wallet: new PublicKey(feeWallet) } : null,
   };

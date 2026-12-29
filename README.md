@@ -1,13 +1,54 @@
-# reBaseNoFees
+<h1 align="center">reBaseNoFees</h1>
 
-A self-hosted client for the [reBase](https://github.com/rebasedag/rebase-protocol) SOL farm. It talks to the on-chain program directly, so you can:
+<p align="center">
+  <b>Farm on reBase without the 5% deposit fee.</b><br>
+  A small, self-hosted client that talks to the reBase SOL farm directly.
+</p>
+
+<p align="center">
+  <a href="https://github.com/war2wigz/reBaseNoFees/actions/workflows/ci.yml"><img src="https://github.com/war2wigz/reBaseNoFees/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/node-%3E%3D22-339933.svg" alt="Node.js 22 or newer">
+  <img src="https://img.shields.io/badge/runtime%20dependencies-1-brightgreen.svg" alt="One runtime dependency">
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="#auto-compound">Auto-compound</a> ·
+  <a href="#how-it-keeps-you-safe">Safety</a> ·
+  <a href="#faq">FAQ</a> ·
+  <a href="#support-this-project">Support</a>
+</p>
+
+<p align="center">
+  <img src="docs/demo.svg" alt="Terminal showing harvest and compound dry runs, each with a 0 SOL deposit fee" width="860">
+</p>
+
+With this client you can:
 
 - **Deposit at a 0% fee** instead of the 5% the website charges.
 - **Harvest**: collect your reBase rewards while every lamport stays staked.
 - **Compound**: collect rewards, sell them for SOL and stake the proceeds, in one transaction.
 - **Automate** either one on a timer from your own machine.
 
-Your keys never leave your machine. There is no backend, no custody and no contract of ours in the path. This project is unofficial and not affiliated with reBase.
+Your keys never leave your machine. There is no backend, no custody and no contract of ours in the path. This project is unofficial and not affiliated with [reBase](https://github.com/rebasedag/rebase-protocol).
+
+> **Using the website anyway?** Open it through our referral link, [rebase.ag/r/y1r196](https://rebase.ag/r/y1r196). It costs you nothing extra and supports this project. [Details](#support-this-project).
+
+## Website vs this client
+
+| | rebase.ag website | This client |
+| --- | --- | --- |
+| Deposit fee | 5% | **0%** |
+| Collect rewards and stay staked | Withdraw everything, then deposit again at 5% | One `harvest` transaction at 0% |
+| Compound rewards into your stake | Withdraw, swap, then deposit again at 5% | One `compound` transaction. Only the pool's swap fee, on the rewards sold |
+| What signs | Your browser wallet | A key file on your own machine |
+| What you need | A browser | Node.js 22 and a terminal |
+
+On a 100 SOL deposit the website keeps 5 SOL and stakes 95. This client stakes all 100.
+
+The website is easier, and it works with browser and hardware wallets. This client is for people who are comfortable in a terminal and would rather keep the 5%.
 
 ## Why a 0% deposit is possible
 
@@ -82,7 +123,33 @@ node dist/cli.js withdraw --send         # unstake everything
 
 Start with a small amount and confirm the result on an explorer before trusting it with more.
 
-### Auto-compound
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `status` | Show staked SOL, accrued rewards and wallet balances |
+| `deposit <SOL\|max>` | Stake SOL with a 0% deposit fee |
+| `harvest` | Collect reBase rewards and keep all SOL staked |
+| `compound` | Collect rewards, sell them for SOL and stake the proceeds |
+| `withdraw` | Unstake everything and collect rewards |
+| `auto` | Repeat `harvest` or `compound` on a timer |
+| `verify` | Check the on-chain program against the published release |
+
+| Option | Meaning |
+| --- | --- |
+| `--send` | Broadcast. Without it every command is a dry run |
+| `--rpc <url>` | RPC endpoint (or `RPC_URL`) |
+| `--keypair <file>` | Solana keypair file (or `KEYPAIR_PATH` / `PRIVATE_KEY`) |
+| `--wallet <address>` | Inspect or dry-run for any wallet, no key needed |
+| `--slippage-bps <n>` | Slippage limit for compound swaps (default 100) |
+| `--mode <name>` | `auto`: `compound` (default) or `harvest` |
+| `--interval <seconds>` | `auto`: time between runs (default 3600) |
+| `--min-rewards <reBase>` | `auto`: skip a run below this many accrued reBase (default 1) |
+| `--once` | `auto`: run a single cycle and exit |
+
+The remaining settings (swap cost limit, priority fee, SOL kept in reserve) are read from the environment or a `.env` file. See [`.env.example`](.env.example).
+
+## Auto-compound
 
 ```sh
 node dist/cli.js auto --mode compound --interval 3600 --min-rewards 1 --send
@@ -114,6 +181,32 @@ Each compound sells rewards through the pool, which charges its swap fee (about 
 - A swap can be sandwiched. Your loss is capped by the slippage limit and only applies to the rewards being sold.
 - A key on a server can be stolen. That is why `auto` belongs on a dedicated wallet.
 - The protocol's own risks (emission schedule, token price, program bugs) are unchanged by how you deposit.
+
+## FAQ
+
+**Is this an exploit?**
+No. The fee is a parameter of the deposit instruction that the depositor sets, from 0 to 5%, and the reBase docs describe it that way. The website sets it to 5%. This client sets it to 0.
+
+**Can reBase switch this off?**
+Not for the existing farm. The router program has no upgrade authority, so its rules are fixed. A future farm could work differently, and this client would refuse to run against anything but the pinned deployment.
+
+**Do I stop earning while I harvest or compound?**
+No. The exit and the re-stake happen in the same transaction, so your SOL is never out of the farm between blocks.
+
+**What does it cost?**
+`deposit`, `harvest` and `withdraw` cost the Solana network fee, plus a small one-time rent deposit for the accounts that hold your stake and your reBase. `compound` also pays the pool's swap fee on the rewards it sells, which every dry run shows as "below spot" before you send anything. This project takes nothing.
+
+**Does anyone else get access to my wallet?**
+No. The key is read from a file on your machine and is only used to sign locally. The only network traffic is to the RPC endpoint you configure.
+
+**Can I use a Ledger or a browser wallet?**
+Not with the CLI, which signs with a key file. The [library](#use-it-as-a-library) returns plain instructions that you can sign with any wallet.
+
+**What happens if a transaction fails halfway?**
+It cannot. Solana transactions are all or nothing, so a failed harvest or compound leaves your stake exactly as it was.
+
+**Which RPC should I use?**
+Any mainnet endpoint. The public one is rate limited, so a free endpoint from an RPC provider is more reliable for `auto`.
 
 ## Operating a build for others
 
@@ -158,6 +251,15 @@ npm run test:mainnet     # read-only: simulates every action for a live staker o
 ./scripts/local-validator.sh     # in one terminal
 npm run test:local               # in another
 ```
+
+Issues and pull requests are welcome. For anything that could put funds at risk, please include a dry-run output or a failing test.
+
+## Support this project
+
+This client is free and takes no fee. If it saved you money, there are two ways to say thanks:
+
+- **Use our referral link when you visit the website: [rebase.ag/r/y1r196](https://rebase.ag/r/y1r196).** This is a referral link. reBase pays referrers a share of the 5% fee its website already charges, so it costs you nothing extra. It has no effect on deposits made with this client, which pay no fee and so carry no referral.
+- Star the repository so other farmers can find it.
 
 ## License
 

@@ -33,6 +33,8 @@ Harvest and compound do the same exit and re-entry, but inside a single atomic t
 
 If any step fails, the whole transaction reverts and your stake is untouched.
 
+Compound stakes the amount the swap is guaranteed to return. If the swap does better than that minimum, the difference stays in your wallet as SOL, and the few seconds of rewards that accrue between the quote and execution stay as reBase. Neither is lost. `deposit max` sweeps spare SOL into the stake whenever you like.
+
 ## Quick start
 
 Requires Node.js 22 or newer.

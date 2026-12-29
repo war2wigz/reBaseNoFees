@@ -134,7 +134,7 @@ async function runAuto(
     } catch (error) {
       report(error);
     }
-    if (options.once) {
+    if (options.once || stopping) {
       return;
     }
     await new Promise<void>((resolve) => {

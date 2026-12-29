@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="506" viewBox="0 0 860 506" role="img" aria-label="Terminal showing harvest and compound dry runs, each with a 0 SOL deposit fee">
+<rect width="860" height="506" rx="10" fill="#0d1117"/>
+<rect x="0.5" y="0.5" width="859" height="505" rx="10" fill="none" stroke="#30363d"/>
+<circle cx="24" cy="22" r="6" fill="#f85149"/><circle cx="44" cy="22" r="6" fill="#d29922"/><circle cx="64" cy="22" r="6" fill="#3fb950"/>
+<line x1="0" y1="43" x2="860" y2="43" stroke="#30363d"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14">
+<text x="28" y="68"><tspan fill="#3fb950">$&#160;</tspan><tspan fill="#e6edf3">node&#160;dist/cli.js&#160;harvest</tspan></text>
+<text x="28" y="90"><tspan fill="#8b949e">harvest&#160;for&#160;&lt;your&#160;wallet&gt;&#160;at&#160;slot&#160;487194560</tspan></text>
+<text x="28" y="112"><tspan fill="#8b949e">&#160;&#160;reBase&#160;collected&#160;&#160;&#160;&#160;</tspan><tspan fill="#e6edf3">at&#160;least&#160;0.769823&#160;reBase</tspan></text>
+<text x="28" y="134"><tspan fill="#8b949e">&#160;&#160;reBase&#160;deposit&#160;fee&#160;&#160;</tspan><tspan fill="#3fb950">0&#160;SOL</tspan></text>
+<text x="28" y="156"><tspan fill="#8b949e">&#160;&#160;Staked&#160;after&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</tspan><tspan fill="#79c0ff">63.228904806&#160;SOL</tspan><tspan fill="#8b949e">&#160;(unchanged)</tspan></text>
+<text x="28" y="178"><tspan fill="#3fb950">&#160;&#160;Simulation&#160;passed</tspan><tspan fill="#8b949e">&#160;(53367&#160;compute&#160;units)</tspan></text>
+<text x="28" y="200"><tspan fill="#d29922">Dry&#160;run&#160;only.&#160;Add&#160;--send&#160;to&#160;broadcast.</tspan></text>
+<text x="28" y="244"><tspan fill="#3fb950">$&#160;</tspan><tspan fill="#e6edf3">node&#160;dist/cli.js&#160;compound</tspan></text>
+<text x="28" y="266"><tspan fill="#8b949e">compound&#160;for&#160;&lt;your&#160;wallet&gt;&#160;at&#160;slot&#160;487188550</tspan></text>
+<text x="28" y="288"><tspan fill="#8b949e">&#160;&#160;Rewards&#160;sold&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</tspan><tspan fill="#e6edf3">0.242046&#160;reBase</tspan></text>
+<text x="28" y="310"><tspan fill="#8b949e">&#160;&#160;Pool&#160;quote&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</tspan><tspan fill="#e6edf3">0.00706858&#160;SOL</tspan><tspan fill="#8b949e">&#160;(2.01%&#160;below&#160;spot,&#160;pool&#160;fee&#160;included)</tspan></text>
+<text x="28" y="332"><tspan fill="#8b949e">&#160;&#160;Minimum&#160;accepted&#160;&#160;&#160;&#160;</tspan><tspan fill="#e6edf3">0.006997895&#160;SOL</tspan><tspan fill="#8b949e">&#160;(1%&#160;slippage&#160;limit)</tspan></text>
+<text x="28" y="354"><tspan fill="#8b949e">&#160;&#160;reBase&#160;deposit&#160;fee&#160;&#160;</tspan><tspan fill="#3fb950">0&#160;SOL</tspan></text>
+<text x="28" y="376"><tspan fill="#8b949e">&#160;&#160;Service&#160;fee&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</tspan><tspan fill="#3fb950">none</tspan></text>
+<text x="28" y="398"><tspan fill="#8b949e">&#160;&#160;Added&#160;to&#160;stake&#160;&#160;&#160;&#160;&#160;&#160;</tspan><tspan fill="#e6edf3">0.006997895&#160;SOL</tspan></text>
+<text x="28" y="420"><tspan fill="#8b949e">&#160;&#160;Staked&#160;after&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;</tspan><tspan fill="#79c0ff">63.235902701&#160;SOL</tspan></text>
+<text x="28" y="442"><tspan fill="#3fb950">&#160;&#160;Simulation&#160;passed</tspan><tspan fill="#8b949e">&#160;(69037&#160;compute&#160;units)</tspan></text>
+<text x="28" y="464"><tspan fill="#d29922">Dry&#160;run&#160;only.&#160;Add&#160;--send&#160;to&#160;broadcast.</tspan></text>
+</g>
+</svg>
